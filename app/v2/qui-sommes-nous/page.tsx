@@ -1,6 +1,6 @@
 import { AConfirmer } from "@/components/Commun";
 import { AppelContact, Liste, Ouverture, Section } from "@/components/p2/Base";
-import { Equipe } from "@/components/p2/Equipe";
+import { Equipe } from "@/components/Equipe";
 import { SITE } from "@/lib/site";
 import { METAS } from "@/lib/metas";
 

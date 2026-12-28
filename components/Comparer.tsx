@@ -4,21 +4,33 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SITE } from "@/lib/site";
 
+const BASES = ["", "/v2", "/v3"];
+/** La proposition 3 est une maquette courte : ailleurs, on renvoie à son accueil. */
+const PAGES_V3 = ["", "/particuliers", "/coproprietes", "/contact", "/mentions-legales"];
+
 /** Passe d'une proposition à l'autre en restant sur la même page. Absent en ligne. */
 export function Comparer() {
   const chemin = usePathname();
   if (SITE.enLigne) return null;
-  const deux = chemin === "/v2" || chemin.startsWith("/v2/");
-  const page = deux ? chemin.slice(3) : chemin === "/" ? "" : chemin;
-  const style = (actif: boolean) =>
-    `flex min-h-11 items-center rounded-full px-4 ${actif ? "bg-[#1b2230] text-white" : "text-[#1b2230] hover:bg-black/10"}`;
+  const actuelle = Math.max(0, BASES.findIndex((b) => b && (chemin === b || chemin.startsWith(`${b}/`))));
+  const page = actuelle ? chemin.slice(3) : chemin === "/" ? "" : chemin;
   return (
     <nav
-      aria-label="Comparer les deux propositions"
-      className="fixed bottom-3 left-1/2 z-40 flex -translate-x-1/2 rounded-full border border-black/15 bg-white p-1 text-base font-semibold whitespace-nowrap shadow-lg"
+      aria-label="Comparer les propositions"
+      className="fixed bottom-3 left-1/2 z-40 flex -translate-x-1/2 items-center rounded-full border border-black/15 bg-white p-1 pl-5 text-base font-semibold whitespace-nowrap text-[#1b2230] shadow-lg lg:left-4 lg:translate-x-0 [--contour:#1b2230]"
     >
-      <Link className={style(!deux)} aria-current={deux ? undefined : "true"} href={page || "/"}>Proposition 1</Link>
-      <Link className={style(deux)} aria-current={deux ? "true" : undefined} href={`/v2${page}`}>Proposition 2</Link>
+      <span className="mr-3">Proposition</span>
+      {BASES.map((base, i) => (
+        <Link
+          key={base}
+          href={i === 2 && !PAGES_V3.includes(page) ? base : `${base}${page}` || "/"}
+          aria-label={`Proposition ${i + 1}`}
+          aria-current={i === actuelle ? "true" : undefined}
+          className={`grid size-11 place-items-center rounded-full ${i === actuelle ? "bg-[#1b2230] text-white" : "hover:bg-black/10"}`}
+        >
+          {i + 1}
+        </Link>
+      ))}
     </nav>
   );
 }

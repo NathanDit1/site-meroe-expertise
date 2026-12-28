@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { SITE } from "@/lib/site";
-import { AConfirmer } from "../Commun";
+import { AConfirmer } from "./Commun";
 
 export function Equipe() {
   const metiers: [string, ReactNode, string][] = [

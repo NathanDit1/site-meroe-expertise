@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Questions } from "@/components/Commun";
 import { AppelContact, Section } from "@/components/p2/Base";
 import { ChoixLettre } from "@/components/p2/ChoixLettre";
-import { Equipe } from "@/components/p2/Equipe";
+import { Equipe } from "@/components/Equipe";
 import { ListeAides } from "@/components/p2/ListeAides";
 import { VousNous } from "@/components/p2/VousNous";
 import { Photo } from "@/components/Photo";

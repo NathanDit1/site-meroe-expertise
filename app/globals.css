@@ -11,6 +11,8 @@
   --color-accent: #c3202b;
   --color-accent-fonce: #9c1620;
   --color-jaune: #ffd21f;
+  --color-grenat: #4b1422;
+  --color-ciel: #b9d7e6;
   --breakpoint-lg: 60rem;
 }
 
@@ -29,6 +31,32 @@
   --color-accent-fonce: #174a6d;
   --radius-sm: 0.6rem;
   --rayon-cadre: 1rem;
+}
+
+/* PROPOSITION 3 : grenat et blanc. Le bleu ciel est réservé à ce que le projet
+   ajoute sur le dessin, le reste du site n'en utilise pas. */
+[data-proposition="3"] {
+  --color-encre: #3d101b;
+  --color-gris: #5d5055;
+  --color-trait: #d9d2d5;
+  --color-voile: #f4f2f3;
+  --color-accent: #7c2036;
+  --color-accent-fonce: #571526;
+  --radius-sm: 2px;
+  --largeur: 80rem;
+  font-synthesis: none;
+}
+
+/* Part du dessin visible sur la photo. Animée une seule fois à l'arrivée. */
+@property --vue {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 52%;
+}
+@keyframes ouvrir {
+  from {
+    --vue: 0%;
+  }
 }
 
 @layer base {
@@ -61,6 +89,10 @@
     font-weight: 600;
     letter-spacing: -0.01em;
   }
+  [data-proposition="3"] :is(h1, h2, h3) {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
   p,
   li,
   dd {
@@ -84,7 +116,7 @@
 
 @utility cadre {
   width: 100%;
-  max-width: 70rem;
+  max-width: var(--largeur, 70rem);
   margin-inline: auto;
   padding-inline: 1.25rem;
   @media (min-width: 60rem) {
@@ -106,6 +138,26 @@
 @utility sombre {
   color: #fff;
   --contour: #fff;
+}
+
+/* Curseur posé sur toute la photo : la poignée visible est dessinée à part. */
+@utility glissiere {
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  outline: none;
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 1px;
+    height: 1px;
+  }
+  &::-moz-range-thumb {
+    width: 1px;
+    height: 1px;
+    border: 0;
+    background: transparent;
+  }
 }
 
 @utility lien {

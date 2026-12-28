@@ -1,13 +1,16 @@
 # Site Meroé Expertise
 
-Deux propositions de maquette, construites directement sur la base du futur site : Next.js 16, TypeScript, Tailwind 4.
+Trois propositions de maquette, construites directement sur la base du futur site : Next.js 16, TypeScript, Tailwind 4.
 
 | | Adresse | Idée | Fichiers |
 | --- | --- | --- | --- |
 | Proposition 1 | `/` | Le plan d'architecte : dessins en coupe et fil rouge du dossier | `app/(p1)`, `components/p1` |
 | Proposition 2 | `/v2` | La lettre du DPE : grandes photos et choix de la classe dès l'accueil | `app/v2`, `components/p2` |
+| Proposition 3 | `/v3` | Haut de gamme : la photo de la maison devient le projet dessiné, grenat et blanc | `app/v3`, `components/p3` |
 
-Le sélecteur en bas de l'écran passe de l'une à l'autre sans changer de page. Textes, montants, calculs et formulaire sont communs.
+La proposition 3 est volontairement plus courte : accueil, particuliers, copropriétés, contact et mentions légales. Les aides et l'équipe sont des sections de l'accueil.
+
+Le sélecteur en bas de l'écran passe de l'une à l'autre. Textes, montants, calculs et formulaire sont communs.
 
 ## Voir le site sur son ordinateur
 
@@ -28,15 +31,16 @@ Puis ouvrir l'adresse affichée. Autres commandes : `npm test` (calculs et formu
 | Téléphone, e-mail, structure agréée, agrément | `lib/site.ts` |
 | Couleurs et tailles | `app/globals.css` |
 | Titres et descriptions pour Google | `lib/metas.ts` |
-| Effet de chaque lettre du DPE (proposition 2) | `lib/classes.ts` |
+| Effet de chaque lettre du DPE (propositions 2 et 3) | `lib/classes.ts` |
+| Dessin du projet sur la photo (proposition 3) | `components/p3/Projet.tsx` |
 | Photos et crédits | `lib/photos.ts` et le dossier `photos` |
 | Dessins de la maison et de l'immeuble (proposition 1) | `components/p1/Coupe.tsx` |
 
 ## Garder une seule proposition
 
-- **La 1** : supprimer `app/v2`, `components/p2` et `lib/classes.ts`.
-- **La 2** : supprimer `app/(p1)` et `components/p1`, renommer `app/v2` en `app/(site)`, retirer `/v2` des liens, puis faire pointer `app/not-found.tsx` vers `components/p2`.
-- **Dans les deux cas** : supprimer `components/Comparer.tsx` et sa ligne dans `app/layout.tsx`.
+- **La 1** : supprimer les dossiers des propositions 2 et 3, et `lib/classes.ts`.
+- **La 2 ou la 3** : supprimer les dossiers des deux autres, renommer `app/v2` (ou `app/v3`) en `app/(site)`, retirer `/v2` (ou `/v3`) des liens, puis faire pointer `app/not-found.tsx` vers la proposition gardée. Pour la 3, retirer aussi de `app/sitemap.ts` les pages qu'elle n'a pas.
+- **Dans tous les cas** : supprimer `components/Comparer.tsx` et sa ligne dans `app/layout.tsx`.
 
 ## Le code couleur de la proposition 1
 
