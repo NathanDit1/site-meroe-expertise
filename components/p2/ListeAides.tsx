@@ -3,6 +3,7 @@ import { AIDES } from "@/lib/aides";
 import { VERIFIE_LE } from "@/lib/bareme";
 import type { NomPhoto } from "@/lib/photos";
 import { t } from "@/lib/typo";
+import { EmblemeAide } from "../EmblemeAide";
 import { Photo } from "../Photo";
 
 export const PHOTO_AIDE: Record<string, NomPhoto> = {
@@ -20,6 +21,9 @@ export function ListeAides() {
           <li key={a.slug} className="group relative grid gap-5 sm:grid-cols-[14rem_1fr] sm:items-center sm:gap-8 lg:grid-cols-[18rem_1fr_16rem]">
             <div className="relative aspect-16/10 overflow-hidden rounded-xl">
               <Photo nom={PHOTO_AIDE[a.slug]} sizes="(min-width: 60rem) 18rem, (min-width: 40rem) 14rem, 100vw" decor />
+              <span className="absolute bottom-0 left-0 flex h-16 w-24 items-center bg-white pl-4 text-encre [clip-path:polygon(0_0,68%_0,100%_50%,68%_100%,0_100%)]">
+                <EmblemeAide slug={a.slug} className="size-10" />
+              </span>
             </div>
             <div>
               <h3 className="titre-3 text-2xl">{t(a.situation)}</h3>

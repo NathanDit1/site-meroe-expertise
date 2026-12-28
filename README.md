@@ -34,6 +34,7 @@ Puis ouvrir l'adresse affichée. Autres commandes : `npm test` (calculs et formu
 | Effet de chaque lettre du DPE (propositions 2 et 3) | `lib/classes.ts` |
 | Dessin du projet sur la photo (proposition 3) | `components/p3/Projet.tsx` |
 | Agréments, certifications et logos | `lib/certifications.ts`, `components/Emblemes.tsx` et le dossier `logos` |
+| Dessins des quatre aides de l'Anah (accueil et pied de page) | `components/EmblemeAide.tsx`, `components/LogosPied.tsx`. Ne pas les remplacer par les logos officiels : l'Anah ne l'autorise pas aux professionnels |
 | Photos et crédits | `lib/photos.ts` et le dossier `photos` |
 | Dessins de la maison et de l'immeuble (proposition 1) | `components/p1/Coupe.tsx` |
 

@@ -3,16 +3,20 @@ import { Hanken_Grotesk, Marcellus } from "next/font/google";
 import type { ReactNode } from "react";
 import { FRANCE_RENOV_TEL, MENU_V3, SITE } from "@/lib/site";
 import { AConfirmer } from "../Commun";
+import { LogosPied } from "../LogosPied";
 import { Entete, Marque } from "./Entete";
 
 const titre = Marcellus({ variable: "--police-titre", subsets: ["latin"], weight: "400" });
 const texte = Hanken_Grotesk({ variable: "--police-texte", subsets: ["latin"] });
 
+/** Le sceau des certifications, en petit : un rond et son filet intérieur. */
+const SCEAU = "grid size-16 place-items-center rounded-full outline-1 -outline-offset-4";
+
 function Pied() {
   const lien = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
   return (
     <footer className="text-base">
-      <div className="cadre grid gap-12 pt-16 pb-28 lg:grid-cols-[1.2fr_1fr_1.4fr] lg:gap-20">
+      <div className="cadre grid gap-12 pt-16 pb-14 lg:grid-cols-[1.2fr_1fr_1.4fr] lg:gap-20">
         <div>
           <Marque />
           <ul className="mt-7 space-y-2.5">
@@ -36,6 +40,14 @@ function Pied() {
             <a className="inline-flex min-h-11 items-center whitespace-nowrap underline underline-offset-4" href={FRANCE_RENOV_TEL.lien}>{FRANCE_RENOV_TEL.affiche}</a>
           </p>
         </div>
+      </div>
+      <div className="cadre pb-28">
+        <LogosPied
+          epaisseur={1.6}
+          lienAide={() => "/v3#aides"}
+          aide={{ cadre: `${SCEAU} bg-grenat text-white outline-white/50`, embleme: "size-9", ajout: "stroke-current" }}
+          titre={{ cadre: `${SCEAU} border border-grenat text-grenat outline-grenat/40`, embleme: "size-8" }}
+        />
       </div>
     </footer>
   );
