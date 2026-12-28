@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Questions } from "@/components/Commun";
 import { AppelContact, Section } from "@/components/p1/Base";
+import { Certifications } from "@/components/p1/Certifications";
 import { Equipe } from "@/components/p1/Equipe";
 import { Fil } from "@/components/p1/Fil";
 import { ListeAides } from "@/components/p1/ListeAides";
@@ -59,6 +60,9 @@ export default function Accueil() {
       </Section>
       <Section titre="Trois métiers, chacun son rôle" intro="Une rénovation aidée demande un accompagnateur agréé, un audit et parfois un architecte. Nous réunissons les trois.">
         <Equipe />
+      </Section>
+      <Section titre="Agréments et certifications de l'équipe" intro="Chacun est au nom du professionnel qui fait le travail.">
+        <Certifications />
       </Section>
       <Section fond titre="Les questions qu'on nous pose en premier">
         <Questions

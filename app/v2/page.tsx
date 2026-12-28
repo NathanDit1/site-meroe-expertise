@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Questions } from "@/components/Commun";
 import { AppelContact, Section } from "@/components/p2/Base";
+import { Certifications } from "@/components/p2/Certifications";
 import { ChoixLettre } from "@/components/p2/ChoixLettre";
 import { Equipe } from "@/components/Equipe";
 import { ListeAides } from "@/components/p2/ListeAides";
@@ -73,7 +74,9 @@ export default function Accueil() {
         </div>
       </section>
 
-      <Section fond titre="Ce qu'on nous demande en premier">
+      <Certifications />
+
+      <Section titre="Ce qu'on nous demande en premier">
         <Questions liste={QUESTIONS_ACCUEIL} />
       </Section>
       <section className="relative h-72 lg:h-[30rem]">

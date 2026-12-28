@@ -1,5 +1,6 @@
 import { AConfirmer } from "@/components/Commun";
 import { AppelContact, Liste, Ouverture, Section } from "@/components/p2/Base";
+import { Certifications } from "@/components/p2/Certifications";
 import { Equipe } from "@/components/Equipe";
 import { SITE } from "@/lib/site";
 import { METAS } from "@/lib/metas";
@@ -12,10 +13,9 @@ export default function QuiSommesNous() {
       <Ouverture photo="plans" titre="Un architecte et des spécialistes de l'énergie" intro="Meroé Expertise réunit les métiers nécessaires à une rénovation aidée. Vous avez un seul contact, et vous savez toujours qui réalise quoi." />
       <Section titre="Qui fait quoi">
         <Equipe />
-        <p className="mt-10">
-          {SITE.numeroAgrement ? `Agrément Mon Accompagnateur Rénov' n° ${SITE.numeroAgrement}` : <AConfirmer>numéro d&apos;agrément Mon Accompagnateur Rénov&apos;</AConfirmer>}
-        </p>
+        {SITE.numeroAgrement && <p className="mt-10">Agrément Mon Accompagnateur Rénov&apos; n° {SITE.numeroAgrement}</p>}
       </Section>
+      <Certifications />
       <Section fond titre="Nos limites, dites clairement">
         <Liste
           titre="Ce que nous ne faisons pas"

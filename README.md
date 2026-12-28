@@ -33,6 +33,7 @@ Puis ouvrir l'adresse affichée. Autres commandes : `npm test` (calculs et formu
 | Titres et descriptions pour Google | `lib/metas.ts` |
 | Effet de chaque lettre du DPE (propositions 2 et 3) | `lib/classes.ts` |
 | Dessin du projet sur la photo (proposition 3) | `components/p3/Projet.tsx` |
+| Agréments, certifications et logos | `lib/certifications.ts`, `components/Emblemes.tsx` et le dossier `logos` |
 | Photos et crédits | `lib/photos.ts` et le dossier `photos` |
 | Dessins de la maison et de l'immeuble (proposition 1) | `components/p1/Coupe.tsx` |
 
@@ -55,6 +56,8 @@ Tant que `NEXT_PUBLIC_EN_LIGNE` n'est pas à `1`, Google ne doit pas référence
 - [ ] Recontrôler sur le site de l'Anah : plafonds de revenus 2027, taux 2027, fin de l'aide « par geste », règle sur le gaz et le fioul
 - [ ] Recontrôler le calendrier d'interdiction de location : un projet de loi était en discussion fin 2026
 - [ ] Faire confirmer la qualification de DIA Expert pour l'audit énergétique
+- [ ] Recevoir les justificatifs de `lib/certifications.ts` : sans eux, un titre ne s'affiche pas en ligne
+- [ ] Demander à chaque titulaire le droit d'afficher le logo officiel (Anah, RGE, Ordre, LCP) et le logo de Meroé Architecture
 - [ ] Vérifier la mention France Rénov' avec la charte officielle
 - [ ] Relier le formulaire (`.env.example`) et ajouter une protection anti-robots, comme sur le site DIA Expert
 - [ ] Ajouter les données structurées pour Google, la mesure d'audience et le bandeau de consentement si besoin

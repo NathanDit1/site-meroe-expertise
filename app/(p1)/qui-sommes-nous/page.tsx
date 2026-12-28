@@ -1,5 +1,6 @@
 import { AConfirmer } from "@/components/Commun";
 import { AppelContact, EnTetePage, Section } from "@/components/p1/Base";
+import { Certifications } from "@/components/p1/Certifications";
 import { Equipe } from "@/components/p1/Equipe";
 import { Photo } from "@/components/Photo";
 import { SITE } from "@/lib/site";
@@ -16,11 +17,12 @@ export default function QuiSommesNous() {
       </div>
       <Section fond titre="Qui signe, qui réalise">
         <Equipe />
-        <p className="mt-6">
-          {SITE.numeroAgrement ? `Agrément Mon Accompagnateur Rénov' n° ${SITE.numeroAgrement}` : <AConfirmer>numéro d&apos;agrément Mon Accompagnateur Rénov&apos;</AConfirmer>}
-        </p>
+        {SITE.numeroAgrement && <p className="mt-6">Agrément Mon Accompagnateur Rénov&apos; n° {SITE.numeroAgrement}</p>}
       </Section>
-      <Section titre="Ce que nous ne faisons pas">
+      <Section titre="Agréments et certifications de l'équipe" intro="Chacun est au nom du professionnel qui fait le travail.">
+        <Certifications />
+      </Section>
+      <Section fond titre="Ce que nous ne faisons pas">
         <ul className="max-w-[60ch] list-disc space-y-3 pl-5">
           <li>Nous ne réalisons pas les travaux : la loi l&apos;interdit à un accompagnateur agréé.</li>
           <li>Nous ne promettons pas une aide : l&apos;Anah décide seule.</li>
@@ -28,7 +30,7 @@ export default function QuiSommesNous() {
         </ul>
       </Section>
       {!SITE.enLigne && (
-        <Section fond titre="L'équipe">
+        <Section titre="L'équipe">
           <p className="flex flex-col items-start gap-3">
             <AConfirmer>portraits, noms et parcours</AConfirmer>
             <AConfirmer>deux ou trois chantiers à montrer, avec l&apos;accord des clients</AConfirmer>

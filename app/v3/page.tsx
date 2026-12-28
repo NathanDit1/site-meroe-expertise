@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Equipe } from "@/components/Equipe";
 import { Aides } from "@/components/p3/Aides";
 import { AppelContact, Bouton, Section } from "@/components/p3/Base";
+import { Certifications } from "@/components/p3/Certifications";
 import { Lettres } from "@/components/p3/Lettres";
 import { Parcours } from "@/components/p3/Parcours";
 import { Projet } from "@/components/p3/Projet";
@@ -74,6 +75,10 @@ export default function Accueil() {
           </div>
         </div>
       </section>
+
+      <Section fond titre="Agréments et certifications de l'équipe" intro="Chacun est au nom du professionnel qui fait le travail.">
+        <Certifications />
+      </Section>
       <AppelContact />
     </>
   );
