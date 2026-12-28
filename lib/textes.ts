@@ -1,4 +1,4 @@
-/** Textes communs aux deux propositions. */
+/** Textes communs aux trois propositions. */
 
 export const QUESTIONS_ACCUEIL: [string, string][] = [
   ["Est-ce que je peux commencer les travaux tout de suite ?", "Non, si vous voulez une aide. Le dossier doit être déposé avant de signer un devis ou de commencer le chantier."],

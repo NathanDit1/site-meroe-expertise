@@ -7,20 +7,18 @@ import { MENU, SITE } from "@/lib/site";
 
 export function Marque() {
   return (
-    <span className="flex items-center gap-2.5">
-      {/* Un mur existant et son isolant : le code du site en deux traits. */}
-      <svg aria-hidden viewBox="0 0 18 28" className="h-7 w-auto">
-        <rect width="6" height="28" className="fill-accent" />
-        <rect x="8" width="10" height="28" className="fill-current" />
+    <span className="flex items-center gap-3">
+      {/* La forme d'une lettre du DPE, celle que le site aide à changer. */}
+      <svg aria-hidden viewBox="0 0 34 26" className="h-6 w-auto fill-current">
+        <path d="M0 0h22l12 13-12 13H0z" />
       </svg>
-      <span className="font-titre text-lg leading-none font-bold [font-stretch:112%]">{SITE.nom}</span>
+      <span className="font-titre text-xl leading-none font-semibold">{SITE.nom}</span>
     </span>
   );
 }
 
 export function Entete() {
   const chemin = usePathname();
-  // Le menu retient la page où il a été ouvert : changer de page le referme.
   const [ouvertSur, setOuvertSur] = useState<string | null>(null);
   const ouvert = ouvertSur === chemin;
   const bouton = useRef<HTMLButtonElement>(null);
@@ -36,11 +34,11 @@ export function Entete() {
     return () => window.removeEventListener("keydown", fermer);
   }, [ouvert]);
 
-  const actif = (href: string) => chemin === href || chemin.startsWith(`${href}/`);
+  const actif = (href: string) => chemin === `${href}` || chemin.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-20 border-b-2 border-encre bg-white">
-      <div className="cadre flex min-h-16 items-center justify-between gap-6">
+    <header className={`sombre absolute inset-x-0 top-0 z-20 ${ouvert ? "max-lg:bg-encre" : ""}`}>
+      <div className="cadre flex min-h-20 items-center justify-between gap-6">
         <Link href="/" aria-label={`${SITE.nom}, accueil`} className="flex min-h-11 items-center">
           <Marque />
         </Link>
@@ -50,32 +48,29 @@ export function Entete() {
           aria-expanded={ouvert}
           aria-controls="menu"
           onClick={() => setOuvertSur(ouvert ? null : chemin)}
-          className="-mr-3 min-h-11 px-3 font-semibold lg:hidden"
+          className="min-h-11 rounded-full border border-white/70 px-5 font-semibold lg:hidden"
         >
           {ouvert ? "Fermer" : "Menu"}
         </button>
         <nav
           id="menu"
           aria-label="Menu principal"
-          className={`${ouvert ? "block" : "hidden"} absolute inset-x-0 top-full border-b-2 border-encre bg-white px-5 pb-6 lg:static lg:block lg:border-0 lg:p-0`}
+          className={`${ouvert ? "block" : "hidden"} absolute inset-x-0 top-full bg-encre px-5 pb-8 lg:static lg:block lg:bg-transparent lg:p-0`}
         >
-          <ul className="lg:flex lg:items-center lg:gap-6">
+          <ul className="lg:flex lg:items-center lg:gap-7">
             {MENU.map(({ href, label }) => (
-              <li key={href} className="border-b border-trait lg:border-0">
+              <li key={href}>
                 <Link
-                  href={href}
+                  href={`${href}`}
                   aria-current={actif(href) ? "page" : undefined}
-                  className={`flex min-h-12 items-center text-base underline-offset-8 hover:underline ${actif(href) ? "font-semibold underline decoration-accent decoration-3" : ""}`}
+                  className={`flex min-h-13 items-center decoration-2 underline-offset-8 hover:underline max-lg:font-titre max-lg:text-2xl lg:min-h-11 lg:text-base ${actif(href) ? "underline" : ""}`}
                 >
                   {label}
                 </Link>
               </li>
             ))}
-            <li className="mt-5 lg:mt-0">
-              <Link
-                href="/contact"
-                className="flex min-h-11 items-center justify-center rounded-sm bg-accent px-4 text-base font-semibold text-white hover:bg-accent-fonce"
-              >
+            <li className="mt-6 lg:mt-0">
+              <Link href="/contact" className="flex min-h-11 items-center justify-center rounded-full bg-white px-5 text-base font-semibold text-encre hover:bg-voile">
                 Nous contacter
               </Link>
             </li>

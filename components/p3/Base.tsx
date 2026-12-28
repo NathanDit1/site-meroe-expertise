@@ -1,68 +1,96 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { NomPhoto } from "@/lib/photos";
+import { FRANCE_RENOV_TEL, SITE } from "@/lib/site";
 import { t } from "@/lib/typo";
 import { Photo } from "../Photo";
+import { Coupe } from "./Coupe";
 
-export function Bouton({ href, children, clair = false }: { href: string; children: ReactNode; clair?: boolean }) {
+export function Bouton({ href, children, second = false }: { href: string; children: ReactNode; second?: boolean }) {
+  const style = second
+    ? "border-encre text-encre hover:bg-encre hover:text-white"
+    : "border-accent bg-accent text-white hover:border-accent-fonce hover:bg-accent-fonce";
   return (
-    <Link href={href} className={`inline-flex min-h-14 items-center rounded-sm px-7 font-semibold transition-colors ${clair ? "bg-white text-encre hover:bg-voile" : "bg-grenat text-white hover:bg-accent"}`}>
+    <Link href={href} className={`inline-flex min-h-12 items-center rounded-sm border-2 px-5 py-2 font-semibold transition-colors ${style}`}>
       {children}
     </Link>
   );
 }
 
-/** Ouverture des pages intérieures : le titre d'abord, au calme, puis la photo. */
-export function Ouverture({ titre, intro, photo, cadrage, children }: { titre: string; intro: string; photo?: NomPhoto; cadrage?: string; children?: ReactNode }) {
-  return (
-    <>
-      <div className="cadre grid gap-x-20 gap-y-7 pt-12 pb-14 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:pt-20 lg:pb-20">
-        <h1 className="max-w-[17ch] text-[clamp(2.4rem,1.4rem+4vw,4.75rem)] leading-[1.05]">{t(titre)}</h1>
-        <div>
-          <p className="max-w-[44ch] text-lg text-gris">{t(intro)}</p>
-          {children && <div className="mt-7">{children}</div>}
-        </div>
-      </div>
-      {photo && (
-        <div className="relative h-72 sm:h-96 lg:h-[36rem]">
-          <Photo nom={photo} sizes="100vw" prioritaire className={cadrage} />
-        </div>
-      )}
-    </>
-  );
-}
-
 export function Section({ titre, intro, children, fond = false, id }: { titre: string; intro?: string; children: ReactNode; fond?: boolean; id?: string }) {
   return (
-    <section id={id} className={`py-20 lg:py-32 ${fond ? "bg-voile" : ""}`}>
+    <section id={id} className={`py-14 lg:py-20 ${fond ? "bg-voile" : ""}`}>
       <div className="cadre">
-        <h2 className="max-w-[20ch] text-[clamp(2rem,1.4rem+2.3vw,3.25rem)]">{t(titre)}</h2>
-        {intro && <p className="mt-5 max-w-[56ch] text-lg text-gris">{t(intro)}</p>}
-        <div className="mt-12 lg:mt-16">{children}</div>
+        <h2 className="titre-2 max-w-[24ch]">{t(titre)}</h2>
+        {intro && <p className="mt-4 max-w-[60ch] text-gris">{t(intro)}</p>}
+        <div className="mt-8 lg:mt-10">{children}</div>
       </div>
     </section>
   );
 }
 
-/** Les calculateurs communs, avec un cadre plus fin. */
-export function Calcul({ children }: { children: ReactNode }) {
-  return <div className="[&_.border-encre]:border-trait [&>div]:border">{children}</div>;
+export function EnTetePage({ titre, intro, children, dessin }: { titre: string; intro: string; children?: ReactNode; dessin?: "maison" | "immeuble" }) {
+  const texte = (
+    <div className={dessin ? "pt-10 pb-6 lg:pt-16 lg:pb-24" : "cadre pt-10 pb-12 lg:pt-16 lg:pb-16"}>
+      <h1 className="titre-1 max-w-[20ch]">{t(titre)}</h1>
+      <p className="mt-5 max-w-[58ch] text-lg">{t(intro)}</p>
+      {children && <div className="mt-7 flex flex-wrap items-center gap-4">{children}</div>}
+    </div>
+  );
+  if (!dessin) return texte;
+  return (
+    <div className="overflow-hidden">
+      <div className="cadre grid lg:grid-cols-[1.15fr_1fr] lg:items-end">
+        {texte}
+        <Coupe type={dessin} className="block h-auto w-full overflow-visible" />
+      </div>
+    </div>
+  );
 }
 
-export function AppelContact({ copro = false }: { copro?: boolean }) {
+export function EncartFranceRenov() {
   return (
-    <section className="bg-grenat lg:grid lg:grid-cols-[5fr_7fr]">
-      <div className="sombre flex flex-col items-start justify-center px-5 py-16 sm:px-10 lg:py-32 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
-        <h2 className="max-w-[14ch] text-[clamp(2rem,1.4rem+2.3vw,3.25rem)]">{copro ? "Parlons de votre immeuble" : "Parlons de votre projet"}</h2>
-        <p className="mt-5 mb-9 max-w-[38ch] text-lg">
-          {copro
-            ? "Le nombre de lots, les études déjà faites et la date de l'assemblée suffisent pour commencer."
-            : "La commune, la classe du logement et vos envies suffisent pour commencer."}
+    <aside aria-label="Service public France Rénov'" className="border-t-2 border-encre bg-white">
+      <div className="cadre flex flex-col gap-3 py-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+        <p className="max-w-[62ch]">
+          <strong>France Rénov&apos; est le service public de la rénovation de l&apos;habitat.</strong> Ses conseillers vous
+          renseignent gratuitement. {SITE.nom} est une structure privée, distincte de ce service.
         </p>
-        <Bouton clair href={copro ? "/v3/contact?profil=copropriete" : "/v3/contact"}>{copro ? "Décrire mon immeuble" : "Décrire mon logement"}</Bouton>
+        <p className="flex flex-wrap gap-x-6 gap-y-1">
+          <a className="lien inline-flex min-h-11 items-center" href={SITE.liens.franceRenov}>
+            france-renov.gouv.fr
+          </a>
+          <a className="lien inline-flex min-h-11 items-center whitespace-nowrap" href={FRANCE_RENOV_TEL.lien}>
+            {FRANCE_RENOV_TEL.affiche}
+          </a>
+        </p>
       </div>
-      <div className="relative h-80 sm:h-[28rem] lg:h-auto">
-        <Photo nom={copro ? "facade" : "piece"} sizes="(min-width: 60rem) 58vw, 100vw" decor />
+    </aside>
+  );
+}
+
+export function AppelContact({ profil }: { profil?: "copropriete" }) {
+  return (
+    <section className="sombre bg-encre lg:relative">
+      <div className="relative h-56 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[42%]">
+        <Photo nom={profil ? "tour" : "pavillon"} sizes="(min-width: 60rem) 42vw, 100vw" decor />
+      </div>
+      <div className="cadre flex flex-col items-start gap-6 py-12 lg:py-20">
+        <div className="lg:max-w-[52%]">
+          <h2 className="titre-2 max-w-[22ch]">
+            {profil ? "Parlez-nous de votre immeuble" : "Parlez-nous de votre logement"}
+          </h2>
+          <p className="mt-4 max-w-[52ch]">
+            {profil
+              ? "Le nombre de lots, les études déjà faites et la date de votre prochaine assemblée suffisent pour commencer."
+              : "La commune, la classe du logement si vous la connaissez et votre projet suffisent pour commencer."}
+          </p>
+        </div>
+        <Link
+          href={profil ? `/v3/contact?profil=${profil}` : "/v3/contact"}
+          className="inline-flex min-h-12 shrink-0 items-center rounded-sm bg-white px-5 py-2 font-semibold text-encre hover:bg-jaune"
+        >
+          {profil ? "Décrire mon immeuble" : "Décrire mon logement"}
+        </Link>
       </div>
     </section>
   );

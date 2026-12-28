@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { SITE } from "@/lib/site";
 
 const BASES = ["", "/v2", "/v3"];
-/** La proposition 3 est une maquette courte : ailleurs, on renvoie à son accueil. */
-const PAGES_V3 = ["", "/particuliers", "/coproprietes", "/contact", "/mentions-legales"];
+/** La proposition 2 est une maquette courte : ailleurs, on renvoie à son accueil. */
+const PAGES_V2 = ["", "/particuliers", "/coproprietes", "/contact", "/mentions-legales"];
 
 /** Passe d'une proposition à l'autre en restant sur la même page. Absent en ligne. */
 export function Comparer() {
@@ -23,7 +23,7 @@ export function Comparer() {
       {BASES.map((base, i) => (
         <Link
           key={base}
-          href={i === 2 && !PAGES_V3.includes(page) ? base : `${base}${page}` || "/"}
+          href={i === 1 && !PAGES_V2.includes(page) ? base : `${base}${page}` || "/"}
           aria-label={`Proposition ${i + 1}`}
           aria-current={i === actuelle ? "true" : undefined}
           className={`grid size-11 place-items-center rounded-full ${i === actuelle ? "bg-[#1b2230] text-white" : "hover:bg-black/10"}`}

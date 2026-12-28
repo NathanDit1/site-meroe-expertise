@@ -2,28 +2,34 @@ import { AConfirmer } from "@/components/Commun";
 import { EmblemeCertification, LogoDia } from "@/components/Emblemes";
 import { CERTIFICATIONS } from "@/lib/certifications";
 import { t } from "@/lib/typo";
-import { Marque } from "./Entete";
 
-/** Le cartouche : le cadre en bas d'un plan, où chacun met son nom et son tampon. */
+/** Chaque titre porte l'étiquette du DPE, la forme du logo de cette proposition. */
 export function Certifications() {
   return (
-    <div className="border-2 border-encre bg-white">
-      <ul className="grid gap-px bg-encre sm:grid-cols-2 lg:grid-cols-4">
-        {CERTIFICATIONS.map((c) => (
-          <li key={c.id} className="flex flex-col bg-white p-5 lg:p-6">
-            <EmblemeCertification id={c.id} className="size-16" />
-            <h3 className="titre-3 mt-5">{t(c.titre)}</h3>
-            <p className="mt-1 font-semibold">{c.qui}</p>
-            <p className="mt-2 text-base text-gris">{t(c.texte)}</p>
-            {c.manque && <p className="mt-auto pt-4 text-base"><AConfirmer>{c.manque}</AConfirmer></p>}
-          </li>
-        ))}
-      </ul>
-      <div className="grid border-t-2 border-encre sm:grid-cols-3 sm:divide-x sm:divide-encre max-sm:divide-y max-sm:divide-encre">
-        <div className="flex min-h-28 items-center justify-center p-5"><Marque /></div>
-        <div className="flex min-h-28 items-center justify-center p-2"><LogoDia className="w-32" /></div>
-        <p className="flex min-h-28 items-center justify-center p-5 font-titre text-lg leading-none font-bold [font-stretch:112%]">Meroé Architecture</p>
+    <section className="sombre bg-encre py-16 lg:py-24">
+      <div className="cadre">
+        <h2 className="titre-2 max-w-[26ch]">Agréments et certifications de l&apos;équipe</h2>
+        <p className="mt-4 max-w-[60ch]">Chacun est au nom du professionnel qui fait le travail.</p>
+        <ul className="mt-10 grid gap-x-12 gap-y-12 lg:mt-14 lg:grid-cols-2">
+          {CERTIFICATIONS.map((c) => (
+            <li key={c.id} className="grid gap-5 sm:grid-cols-[9rem_1fr] sm:gap-7">
+              <span className="flex h-24 w-36 items-center bg-white pl-7 text-encre [clip-path:polygon(0_0,68%_0,100%_50%,68%_100%,0_100%)]">
+                <EmblemeCertification id={c.id} className="size-14" />
+              </span>
+              <div>
+                <h3 className="titre-3 text-2xl">{t(c.titre)}</h3>
+                <p className="mt-1 font-semibold">{c.qui}</p>
+                <p className="mt-2 max-w-[42ch]">{t(c.texte)}</p>
+                {c.manque && <p className="mt-3 text-base"><AConfirmer>{c.manque}</AConfirmer></p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-14 flex flex-wrap items-center gap-x-12 gap-y-4 border-t border-white/30 pt-8">
+          <LogoDia clair className="-ml-2 w-32" />
+          <p className="font-titre text-xl font-semibold">Meroé Architecture</p>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

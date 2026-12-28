@@ -1,74 +1,87 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Questions } from "@/components/Commun";
 import { AppelContact, Section } from "@/components/p1/Base";
 import { Certifications } from "@/components/p1/Certifications";
-import { Equipe } from "@/components/p1/Equipe";
-import { Fil } from "@/components/p1/Fil";
+import { ChoixLettre } from "@/components/p1/ChoixLettre";
+import { Equipe } from "@/components/Equipe";
 import { ListeAides } from "@/components/p1/ListeAides";
-import { Rue } from "@/components/p1/Rue";
+import { VousNous } from "@/components/p1/VousNous";
 import { Photo } from "@/components/Photo";
-import { ETAPES_LOGEMENT } from "@/lib/etapes";
 import { QUESTIONS_ACCUEIL } from "@/lib/textes";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata = { alternates: { canonical: "/" } };
 
-/** Les deux couleurs du dessin, retrouvées sur de vraies photos. */
-const ENLEVER_AJOUTER = [
-  { photo: "fenetre", fond: "bg-jaune text-encre", titre: "Ce qu'on enlève", texte: "Les vieilles fenêtres : la chaleur sort par la vitre et par les joints." },
-  { photo: "isolation", fond: "bg-accent text-white", titre: "Ce qu'on ajoute", texte: "De l'isolant dans les murs, posé jusqu'au bord des fenêtres pour couper les passages du froid." },
+const ENTREES = [
+  { photo: "pavillon", href: "/particuliers", titre: "Je suis propriétaire", texte: "Une maison ou un appartement à rénover, pour l'habiter ou le louer.", place: "lg:col-span-7" },
+  { photo: "tour", href: "/coproprietes", titre: "Je m'occupe d'une copropriété", texte: "Un immeuble à étudier, un projet à chiffrer, une assemblée à convaincre.", place: "lg:col-span-5" },
 ] as const;
 
 export default function Accueil() {
   return (
     <>
-      <div className="cadre pt-8 pb-4 lg:pt-10">
-        <h1 className="titre-1 max-w-[24ch]">On monte votre dossier d&apos;aides et on suit vos travaux</h1>
+      <div className="relative isolate overflow-hidden bg-encre">
+        <div className="absolute inset-0 -z-10">
+          <Photo nom="toits" sizes="100vw" decor prioritaire className="object-[60%_30%]" />
+          <div className="absolute inset-0 bg-linear-to-t from-encre from-20% via-encre/70 via-60% to-encre/15" />
+          <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-encre/75 to-transparent" />
+        </div>
+        <div className="sombre cadre flex min-h-[calc(100svh-15rem)] flex-col justify-end pt-32 pb-10">
+          <h1 className="titre-1 max-w-[19ch] lg:text-[4.25rem]">Passer de F à C sans se perdre dans les aides</h1>
+          <p className="mt-5 max-w-[54ch] text-lg">
+            On monte votre dossier et on suit vos travaux, de l&apos;audit au versement de l&apos;aide. Pour les propriétaires et les
+            copropriétés d&apos;<span className="whitespace-nowrap">Île-de-France</span>.
+          </p>
+        </div>
+        <ChoixLettre />
       </div>
-      <Rue>
-        <p className="max-w-[46ch] text-lg">
-          Un architecte et des spécialistes de l&apos;énergie vous accompagnent en <span className="whitespace-nowrap">Île-de-France</span>, de
-          l&apos;audit à la fin du chantier.
-        </p>
-      </Rue>
-      <Section
-        titre="Qui fait quoi, du premier appel au versement"
-        intro="Suivez le fil rouge : il passe chez celui qui a la main. Voici le parcours pour un logement. Celui d'une copropriété passe en plus par le vote de l'assemblée."
-      >
-        <Fil etapes={ETAPES_LOGEMENT} />
-        <p className="mt-6">
-          <Link className="lien inline-block py-2" href="/coproprietes#parcours">Voir le parcours d&apos;une copropriété</Link>
-        </p>
-      </Section>
-      <section className="border-y-2 border-encre" aria-label="Ce qu'on enlève, ce qu'on ajoute">
-        <div className="grid sm:grid-cols-2">
-          {ENLEVER_AJOUTER.map((e) => (
-            <figure key={e.photo} className="flex flex-col">
-              <div className="relative aspect-3/2 lg:aspect-2/1">
-                <Photo nom={e.photo} sizes="(min-width: 40rem) 50vw, 100vw" />
+
+      <section className="bg-voile py-16 lg:py-24">
+        <div className="cadre">
+          <h2 className="titre-2">Vous rénovez quoi ?</h2>
+          <div className="mt-9 grid gap-10 lg:grid-cols-12 lg:gap-8">
+            {ENTREES.map((e) => (
+              <div key={e.href} className={`group relative ${e.place}`}>
+                <div className="relative aspect-3/2 overflow-hidden rounded-xl lg:aspect-auto lg:h-[30rem]">
+                  <Photo nom={e.photo} sizes="(min-width: 60rem) 55vw, 100vw" decor />
+                </div>
+                <h3 className="titre-3 mt-5 text-2xl">
+                  <Link href={e.href} className="text-accent underline decoration-1 underline-offset-4 group-hover:decoration-3 after:absolute after:inset-0">{e.titre}</Link>
+                </h3>
+                <p className="mt-2 max-w-[42ch]">{e.texte}</p>
               </div>
-              <figcaption className={`flex-1 px-5 py-6 lg:px-10 ${e.fond}`}>
-                <h2 className="titre-3">{e.titre}</h2>
-                <p className="mt-1.5 max-w-[44ch]">{e.texte}</p>
-              </figcaption>
-            </figure>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
-      <Section fond titre="Quelle aide pour votre situation ?">
+
+      <Section titre="Votre part, et la nôtre" intro="Une rénovation aidée demande beaucoup de démarches. Voici celles qui vous reviennent, et celles que vous nous laissez.">
+        <VousNous />
+      </Section>
+
+      <Section fond titre="Quatre aides de l'État, selon votre situation">
         <ListeAides />
       </Section>
-      <Section titre="Trois métiers, chacun son rôle" intro="Une rénovation aidée demande un accompagnateur agréé, un audit et parfois un architecte. Nous réunissons les trois.">
-        <Equipe />
+
+      <section className="lg:relative">
+        <div className="relative h-72 lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[46%]">
+          <Photo nom="plans" sizes="(min-width: 60rem) 46vw, 100vw" />
+        </div>
+        <div className="cadre py-16 lg:py-24">
+          <div className="lg:ml-[52%]">
+            <h2 className="titre-2 mb-10">Un architecte et des spécialistes de l&apos;énergie</h2>
+            <Equipe />
+          </div>
+        </div>
+      </section>
+
+      <Certifications />
+
+      <Section titre="Ce qu'on nous demande en premier">
+        <Questions liste={QUESTIONS_ACCUEIL} />
       </Section>
-      <Section titre="Agréments et certifications de l'équipe" intro="Chacun est au nom du professionnel qui fait le travail.">
-        <Certifications />
-      </Section>
-      <Section fond titre="Les questions qu'on nous pose en premier">
-        <Questions
-          liste={QUESTIONS_ACCUEIL}
-        />
-      </Section>
+      <section className="relative h-72 lg:h-[30rem]">
+        <Photo nom="chantier" sizes="100vw" />
+      </section>
       <AppelContact />
     </>
   );

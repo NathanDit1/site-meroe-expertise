@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-/** Titres et descriptions pour Google, communs aux deux propositions. */
+/** Titres et descriptions pour Google, communs aux trois propositions. */
 export const METAS = {
   aides: {
     title: "Les aides à la rénovation",

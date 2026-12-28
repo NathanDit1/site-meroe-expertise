@@ -3,75 +3,67 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { MENU, SITE } from "@/lib/site";
+import { MENU_V2, SITE } from "@/lib/site";
 
 export function Marque() {
   return (
-    <span className="flex items-center gap-3">
-      {/* La forme d'une lettre du DPE, celle que le site aide à changer. */}
-      <svg aria-hidden viewBox="0 0 34 26" className="h-6 w-auto fill-current">
-        <path d="M0 0h22l12 13-12 13H0z" />
+    <span className="flex items-center gap-3.5">
+      {/* Un pignon et une pyramide de Méroé, au même angle. */}
+      <svg aria-hidden viewBox="0 0 34 30" className="h-7 w-auto fill-none stroke-current" strokeWidth={1.75} strokeLinejoin="round">
+        <path d="M1 29 12 2l11 27zM16.5 13 21 2l11 27h-9" />
       </svg>
-      <span className="font-titre text-xl leading-none font-semibold">{SITE.nom}</span>
+      <span className="font-titre text-2xl leading-none whitespace-nowrap">{SITE.nom}</span>
     </span>
   );
 }
 
 export function Entete() {
   const chemin = usePathname();
-  const [ouvertSur, setOuvertSur] = useState<string | null>(null);
-  const ouvert = ouvertSur === chemin;
+  const [ouvert, setOuvert] = useState(false);
   const bouton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!ouvert) return;
     const fermer = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      setOuvertSur(null);
+      setOuvert(false);
       bouton.current?.focus();
     };
     window.addEventListener("keydown", fermer);
     return () => window.removeEventListener("keydown", fermer);
   }, [ouvert]);
 
-  const actif = (href: string) => chemin === `/v2${href}` || chemin.startsWith(`/v2${href}/`);
-
   return (
-    <header className={`sombre absolute inset-x-0 top-0 z-20 ${ouvert ? "max-lg:bg-encre" : ""}`}>
-      <div className="cadre flex min-h-20 items-center justify-between gap-6">
-        <Link href="/v2" aria-label={`${SITE.nom}, accueil`} className="flex min-h-11 items-center">
+    <header className="relative z-20 bg-white">
+      <div className="cadre flex h-20 items-center justify-between gap-6 lg:h-24">
+        <Link href="/v2" aria-label={`${SITE.nom}, accueil`} className="flex min-h-11 items-center" onClick={() => setOuvert(false)}>
           <Marque />
         </Link>
         <button
-          ref={bouton}
-          type="button"
-          aria-expanded={ouvert}
-          aria-controls="menu"
-          onClick={() => setOuvertSur(ouvert ? null : chemin)}
-          className="min-h-11 rounded-full border border-white/70 px-5 font-semibold lg:hidden"
+          ref={bouton} type="button" aria-expanded={ouvert} aria-controls="menu" onClick={() => setOuvert(!ouvert)}
+          className="min-h-11 font-semibold underline-offset-8 hover:underline lg:hidden"
         >
           {ouvert ? "Fermer" : "Menu"}
         </button>
+        {/* Un lien du menu peut mener à une section de la page en cours : on ferme au clic. */}
         <nav
-          id="menu"
-          aria-label="Menu principal"
-          className={`${ouvert ? "block" : "hidden"} absolute inset-x-0 top-full bg-encre px-5 pb-8 lg:static lg:block lg:bg-transparent lg:p-0`}
+          id="menu" aria-label="Menu principal" onClick={() => setOuvert(false)}
+          className={`${ouvert ? "block" : "hidden"} absolute inset-x-0 top-full border-b border-trait bg-white px-5 pb-10 lg:static lg:block lg:border-0 lg:p-0`}
         >
-          <ul className="lg:flex lg:items-center lg:gap-7">
-            {MENU.map(({ href, label }) => (
+          <ul className="*:whitespace-nowrap lg:flex lg:items-center lg:gap-7 xl:gap-10">
+            {MENU_V2.map(({ href, label }) => (
               <li key={href}>
                 <Link
-                  href={`/v2${href}`}
-                  aria-current={actif(href) ? "page" : undefined}
-                  className={`flex min-h-13 items-center decoration-2 underline-offset-8 hover:underline max-lg:font-titre max-lg:text-2xl lg:min-h-11 lg:text-base ${actif(href) ? "underline" : ""}`}
+                  href={href} aria-current={chemin === href ? "page" : undefined}
+                  className="flex min-h-14 items-center underline-offset-8 hover:underline aria-[current]:underline max-lg:font-titre max-lg:text-3xl lg:min-h-11"
                 >
                   {label}
                 </Link>
               </li>
             ))}
             <li className="mt-6 lg:mt-0">
-              <Link href="/v2/contact" className="flex min-h-11 items-center justify-center rounded-full bg-white px-5 text-base font-semibold text-encre hover:bg-voile">
-                Nous contacter
+              <Link href="/v2/contact" className="flex min-h-12 items-center justify-center rounded-sm border border-encre px-5 xl:px-6 font-semibold transition-colors hover:bg-encre hover:text-white">
+                Parler de mon projet
               </Link>
             </li>
           </ul>

@@ -40,7 +40,7 @@ export function Lettres() {
             ))}
           </dl>
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Bouton href={c.aidee ? "/v3/particuliers#estimer" : "/v3#aides"}>{c.aidee ? "Calculer mon aide" : "Voir les autres aides"}</Bouton>
+            <Bouton href={c.aidee ? "/v2/particuliers#estimer" : "/v2#aides"}>{c.aidee ? "Calculer mon aide" : "Voir les autres aides"}</Bouton>
             <a className="lien inline-flex min-h-11 items-center" href="https://observatoire-dpe-audit.ademe.fr/">Retrouver ma lettre sur le site de l&apos;Ademe</a>
           </div>
         </div>

@@ -22,17 +22,17 @@ export function Pied() {
         <ul className="sm:columns-2 sm:gap-x-10">
           {MENU.map((m) => (
             <li key={m.href}>
-              <Link className={lien} href={m.href}>{m.label}</Link>
+              <Link className={lien} href={`/v3${m.href}`}>{m.label}</Link>
             </li>
           ))}
           <li>
-            <Link className={lien} href="/mentions-legales">Mentions légales et données personnelles</Link>
+            <Link className={lien} href="/v3/mentions-legales">Mentions légales et données personnelles</Link>
           </li>
         </ul>
       </div>
       <div className="cadre pb-24 text-base">
         <LogosPied
-          lienAide={(slug) => `/aides/${slug}`}
+          lienAide={(slug) => `/v3/aides/${slug}`}
           aide={{ cadre: "bg-encre p-2 text-white", embleme: "size-10", ajout: "stroke-current" }}
           titre={{ cadre: "border border-encre bg-white p-2", embleme: "size-10" }}
         />

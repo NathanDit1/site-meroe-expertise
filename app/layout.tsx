@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
-/** Commun aux deux propositions. Chacune a ensuite ses polices, son en-tête
- *  et son pied de page : app/(p1)/layout.tsx et app/v2/layout.tsx. */
+/** Commun aux trois propositions. Chacune a ensuite ses polices, son en-tête
+ *  et son pied de page, dans son propre layout.tsx. */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" className="antialiased">

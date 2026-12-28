@@ -1,35 +1,56 @@
 import { AConfirmer } from "@/components/Commun";
 import { EmblemeCertification, LogoDia } from "@/components/Emblemes";
-import { CERTIFICATIONS } from "@/lib/certifications";
+import { CERTIFICATIONS, type Embleme } from "@/lib/certifications";
 import { t } from "@/lib/typo";
 
-/** Chaque titre porte l'étiquette du DPE, la forme du logo de cette proposition. */
+/** Un nombre de pétales par titre : aucun sceau n'est la copie d'un autre. */
+const PETALES: Record<Embleme, number> = { accompagnement: 12, architecte: 8, diagnostics: 16, audit: 10 };
+
+/** La trame gravée des diplômes : la même onde, décalée d'un cran à chaque tour. */
+function guilloche(petales: number) {
+  const tours = 5;
+  return Array.from({ length: tours }, (_, k) => {
+    const points = Array.from({ length: 241 }, (_, i) => {
+      const a = (i / 240) * 2 * Math.PI;
+      const r = 80 + 11 * Math.sin(petales * a + (k / tours) * 2 * Math.PI);
+      return `${(100 + r * Math.cos(a)).toFixed(1)} ${(100 + r * Math.sin(a)).toFixed(1)}`;
+    });
+    return `M${points.join("L")}Z`;
+  }).join("");
+}
+
+function Sceau({ id }: { id: Embleme }) {
+  return (
+    <div className="relative grid size-36 place-items-center sm:size-44 text-grenat lg:size-48">
+      <svg aria-hidden viewBox="0 0 200 200" className="absolute inset-0 fill-none stroke-current">
+        <circle cx="100" cy="100" r="98" strokeWidth={1.2} />
+        <circle cx="100" cy="100" r="94.5" strokeWidth={0.5} />
+        <path d={guilloche(PETALES[id])} strokeWidth={0.55} />
+        <circle cx="100" cy="100" r="65" strokeWidth={0.8} />
+      </svg>
+      <EmblemeCertification id={id} className="relative size-12 sm:size-16" epaisseur={1.4} />
+    </div>
+  );
+}
+
 export function Certifications() {
   return (
-    <section className="sombre bg-encre py-16 lg:py-24">
-      <div className="cadre">
-        <h2 className="titre-2 max-w-[26ch]">Agréments et certifications de l&apos;équipe</h2>
-        <p className="mt-4 max-w-[60ch]">Chacun est au nom du professionnel qui fait le travail.</p>
-        <ul className="mt-10 grid gap-x-12 gap-y-12 lg:mt-14 lg:grid-cols-2">
-          {CERTIFICATIONS.map((c) => (
-            <li key={c.id} className="grid gap-5 sm:grid-cols-[9rem_1fr] sm:gap-7">
-              <span className="flex h-24 w-36 items-center bg-white pl-7 text-encre [clip-path:polygon(0_0,68%_0,100%_50%,68%_100%,0_100%)]">
-                <EmblemeCertification id={c.id} className="size-14" />
-              </span>
-              <div>
-                <h3 className="titre-3 text-2xl">{t(c.titre)}</h3>
-                <p className="mt-1 font-semibold">{c.qui}</p>
-                <p className="mt-2 max-w-[42ch]">{t(c.texte)}</p>
-                {c.manque && <p className="mt-3 text-base"><AConfirmer>{c.manque}</AConfirmer></p>}
-              </div>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-14 flex flex-wrap items-center gap-x-12 gap-y-4 border-t border-white/30 pt-8">
-          <LogoDia clair className="-ml-2 w-32" />
-          <p className="font-titre text-xl font-semibold">Meroé Architecture</p>
-        </div>
+    <>
+      <ul className="grid gap-x-10 gap-y-12 sm:grid-cols-2 sm:gap-y-14 xl:grid-cols-4">
+        {CERTIFICATIONS.map((c) => (
+          <li key={c.id}>
+            <Sceau id={c.id} />
+            <h3 className="mt-6 text-2xl sm:mt-8">{t(c.titre)}</h3>
+            <p className="mt-2 font-semibold">{c.qui}</p>
+            <p className="mt-2 max-w-[34ch] text-gris">{t(c.texte)}</p>
+            {c.manque && <p className="mt-4 text-base"><AConfirmer>{c.manque}</AConfirmer></p>}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-16 flex flex-wrap items-center gap-x-14 gap-y-5 border-t border-trait pt-9">
+        <LogoDia className="-ml-2 w-32" />
+        <p className="font-titre text-2xl">Meroé Architecture</p>
       </div>
-    </section>
+    </>
   );
 }

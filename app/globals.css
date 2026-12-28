@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* PROPOSITION 1, valeurs par défaut. Le code couleur des plans de rénovation :
+/* PROPOSITION 3, valeurs par défaut. Le code couleur des plans de rénovation :
    encre = l'existant, jaune = ce qu'on enlève, rouge = ce qu'on ajoute.
    Le rouge sert aussi aux actions. Le jaune n'est jamais une couleur de texte. */
 @theme {
@@ -21,8 +21,8 @@
   --font-titre: var(--police-titre), system-ui, sans-serif;
 }
 
-/* PROPOSITION 2 : les bleus de fin de journée des photos, coins adoucis. */
-[data-proposition="2"] {
+/* PROPOSITION 1 : les bleus de fin de journée des photos, coins adoucis. */
+[data-proposition="1"] {
   --color-encre: #1c2a37;
   --color-gris: #46566a;
   --color-trait: #c4d0d9;
@@ -33,9 +33,9 @@
   --rayon-cadre: 1rem;
 }
 
-/* PROPOSITION 3 : grenat et blanc. Le bleu ciel est réservé à ce que le projet
+/* PROPOSITION 2 : grenat et blanc. Le bleu ciel est réservé à ce que le projet
    ajoute sur le dessin, le reste du site n'en utilise pas. */
-[data-proposition="3"] {
+[data-proposition="2"] {
   --color-encre: #3d101b;
   --color-gris: #5d5055;
   --color-trait: #d9d2d5;
@@ -85,11 +85,11 @@
     letter-spacing: -0.015em;
     text-wrap: balance;
   }
-  [data-proposition="2"] :is(h1, h2, h3) {
+  [data-proposition="1"] :is(h1, h2, h3) {
     font-weight: 600;
     letter-spacing: -0.01em;
   }
-  [data-proposition="3"] :is(h1, h2, h3) {
+  [data-proposition="2"] :is(h1, h2, h3) {
     font-weight: 400;
     letter-spacing: -0.01em;
   }

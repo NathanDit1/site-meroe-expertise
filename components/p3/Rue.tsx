@@ -11,8 +11,8 @@ const PHASES: { id: Phase; label: string; legende: string }[] = [
 ];
 
 const PORTES = [
-  { type: "maison", href: "/particuliers", titre: "Je suis propriétaire", texte: "D'une maison ou d'un appartement" },
-  { type: "immeuble", href: "/coproprietes", titre: "Je m'occupe d'une copropriété", texte: "Conseil syndical, syndic ou copropriétaire" },
+  { type: "maison", href: "/v3/particuliers", titre: "Je suis propriétaire", texte: "D'une maison ou d'un appartement" },
+  { type: "immeuble", href: "/v3/coproprietes", titre: "Je m'occupe d'une copropriété", texte: "Conseil syndical, syndic ou copropriétaire" },
 ] as const;
 
 export function Rue({ children }: { children: ReactNode }) {

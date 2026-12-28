@@ -26,12 +26,12 @@ export const MENU = [
   { href: "/qui-sommes-nous", label: "Qui sommes-nous" },
 ] as const;
 
-/** Proposition 3 : moins de pages, deux entrées mènent à une section de l'accueil. */
-export const MENU_V3 = [
-  { href: "/v3/particuliers", label: "Particuliers" },
-  { href: "/v3/coproprietes", label: "Copropriétés" },
-  { href: "/v3#aides", label: "Les aides" },
-  { href: "/v3#equipe", label: "L'équipe" },
+/** Proposition 2 : moins de pages, deux entrées mènent à une section de l'accueil. */
+export const MENU_V2 = [
+  { href: "/v2/particuliers", label: "Particuliers" },
+  { href: "/v2/coproprietes", label: "Copropriétés" },
+  { href: "/v2#aides", label: "Les aides" },
+  { href: "/v2#equipe", label: "L'équipe" },
 ] as const;
 
 /** Le site ne peut pas partir en ligne avec des trous dans les mentions clés. */

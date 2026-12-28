@@ -33,7 +33,7 @@ export function Aides() {
                   <p className="max-w-[56ch]">{t(a.reponse)}</p>
                   <p className="mt-6">
                     {a.accompagne ? (
-                      <Link className="lien inline-flex min-h-11 items-center" href={copro ? "/v3/coproprietes#immeuble" : "/v3/particuliers#estimer"}>
+                      <Link className="lien inline-flex min-h-11 items-center" href={copro ? "/v2/coproprietes#immeuble" : "/v2/particuliers#estimer"}>
                         {copro ? "Vérifier mon immeuble" : "Calculer mon aide"}
                       </Link>
                     ) : (

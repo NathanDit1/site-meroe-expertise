@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Questions, Sources } from "@/components/Commun";
-import { AppelContact, Bouton, EnTetePage, Section } from "@/components/p1/Base";
+import { AppelContact, Bouton, Liste, Ouverture } from "@/components/p1/Base";
+import { PHOTO_AIDE } from "@/components/p1/ListeAides";
 import { AIDES, trouverAide } from "@/lib/aides";
-import { FRANCE_RENOV_TEL, SITE } from "@/lib/site";
+import { FRANCE_RENOV_TEL } from "@/lib/site";
 import { t } from "@/lib/typo";
 
 export const dynamicParams = false;
@@ -15,13 +16,13 @@ export async function generateMetadata({ params }: PageProps<"/aides/[slug]">): 
   return aide ? { title: aide.nom, description: aide.description, alternates: { canonical: `/aides/${aide.slug}` } } : {};
 }
 
-function Lignes({ liste }: { liste: [string, string][] }) {
+function Montants({ liste }: { liste: [string, string][] }) {
   return (
-    <dl className="border-t-2 border-encre">
+    <dl className="mt-5 space-y-5">
       {liste.map(([k, v]) => (
-        <div key={k} className="flex flex-wrap justify-between gap-x-6 border-b border-trait py-3">
-          <dt className="text-gris">{t(k)}</dt>
-          <dd className="font-semibold tabular-nums">{t(v)}</dd>
+        <div key={k}>
+          <dt className="text-base text-gris">{t(k)}</dt>
+          <dd className="text-xl font-semibold">{t(v)}</dd>
         </div>
       ))}
     </dl>
@@ -34,53 +35,49 @@ export default async function PageAide({ params }: PageProps<"/aides/[slug]">) {
   const copro = aide.slug === "copropriete";
   return (
     <>
-      <EnTetePage titre={aide.titre} intro={aide.reponse}>
-        {aide.accompagne ? (
-          <>
-            <Bouton href={copro ? "/coproprietes#immeuble" : "/particuliers#estimer"}>{copro ? "Vérifier mon immeuble" : "Estimer mon aide"}</Bouton>
-            <Bouton second href={copro ? "/contact?profil=copropriete" : "/contact"}>{copro ? "Décrire mon immeuble" : "Décrire mon logement"}</Bouton>
-          </>
-        ) : (
-          <div className="border-l-4 border-jaune pl-4">
-            <p className="max-w-[56ch] font-semibold">Nous ne montons pas encore ces dossiers.</p>
-            <p className="max-w-[56ch]">
-              Un conseiller France Rénov&apos; vous oriente gratuitement vers une structure habilitée, au{" "}
-              <a className="lien whitespace-nowrap" href={FRANCE_RENOV_TEL.lien}>{FRANCE_RENOV_TEL.affiche}</a> ou sur{" "}
-              <a className="lien" href={SITE.liens.franceRenov}>france-renov.gouv.fr</a>.
-            </p>
+      <Ouverture photo={PHOTO_AIDE[aide.slug]} titre={aide.titre} intro={aide.reponse} />
+      <div className="cadre grid gap-14 py-16 lg:grid-cols-[1fr_21rem] lg:gap-20 lg:py-24">
+        <aside aria-label="Montants" className="rounded-2xl bg-voile p-6 sm:p-8 lg:order-last lg:self-start">
+          <h2 className="titre-3 text-2xl">Combien l&apos;État paie</h2>
+          <Montants liste={aide.chiffres} />
+          <div className="mt-7">
+            {aide.accompagne ? (
+              <Bouton href={copro ? "/coproprietes#immeuble" : "/particuliers#estimer"}>{copro ? "Vérifier mon immeuble" : "Calculer mon aide"}</Bouton>
+            ) : (
+              <p>
+                <strong>Nous ne montons pas encore ces dossiers.</strong> Un conseiller France Rénov&apos; vous oriente gratuitement au{" "}
+                <a className="lien whitespace-nowrap" href={FRANCE_RENOV_TEL.lien}>{FRANCE_RENOV_TEL.affiche}</a>.
+              </p>
+            )}
           </div>
-        )}
-      </EnTetePage>
-      <Section fond titre="Combien l'État paie">
-        <div className={aide.exemple ? "grid gap-12 lg:grid-cols-2" : "max-w-[40rem]"}>
-          <Lignes liste={aide.chiffres} />
+        </aside>
+        <div className="space-y-14">
+          <Liste titre="C'est pour vous si" points={aide.pour} />
+          <Liste titre="Cette aide ne couvre pas" points={aide.pasPour} />
           {aide.exemple && (
-            <div className="bg-white p-5 sm:p-7">
-              <h3 className="titre-3">{t(aide.exemple.titre)}</h3>
-              <div className="mt-5"><Lignes liste={aide.exemple.lignes} /></div>
+            <section>
+              <h2 className="titre-2">Un exemple chiffré</h2>
+              <p className="mt-3 max-w-[56ch]">{t(aide.exemple.titre)}.</p>
+              <dl className="mt-6 divide-y divide-trait border-y border-trait">
+                {aide.exemple.lignes.map(([k, v]) => (
+                  <div key={k} className="flex flex-wrap justify-between gap-x-6 py-3">
+                    <dt className="text-gris">{t(k)}</dt>
+                    <dd className="font-semibold tabular-nums">{t(v)}</dd>
+                  </div>
+                ))}
+              </dl>
               <p className="mt-4 text-base text-gris">{t(aide.exemple.note)}</p>
-            </div>
+            </section>
           )}
+          <section>
+            <h2 className="titre-2 mb-6">Questions fréquentes</h2>
+            <Questions liste={aide.questions} />
+          </section>
+          <Sources liste={aide.sources} />
+          <p><Link className="lien inline-block py-2" href="/aides">Comparer avec les autres aides</Link></p>
         </div>
-        <div className="mt-8"><Sources liste={aide.sources} /></div>
-      </Section>
-      <Section titre="Qui y a droit">
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div>
-            <h3 className="titre-3">C&apos;est pour vous si</h3>
-            <ul className="mt-4 list-disc space-y-3 pl-5 marker:text-encre">{aide.pour.map((p) => <li key={p}>{t(p)}</li>)}</ul>
-          </div>
-          <div>
-            <h3 className="titre-3">Cette aide ne couvre pas</h3>
-            <ul className="mt-4 list-disc space-y-3 pl-5 marker:text-encre">{aide.pasPour.map((p) => <li key={p}>{t(p)}</li>)}</ul>
-          </div>
-        </div>
-      </Section>
-      <Section fond titre="Questions fréquentes">
-        <Questions liste={aide.questions} />
-        <p className="mt-8"><Link className="lien inline-block py-2" href="/aides">Comparer avec les autres aides</Link></p>
-      </Section>
-      {aide.accompagne && <AppelContact profil={copro ? "copropriete" : undefined} />}
+      </div>
+      {aide.accompagne && <AppelContact copro={copro} />}
     </>
   );
 }

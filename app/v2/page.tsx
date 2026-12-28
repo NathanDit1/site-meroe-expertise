@@ -1,87 +1,84 @@
 import Link from "next/link";
-import { Questions } from "@/components/Commun";
-import { AppelContact, Section } from "@/components/p2/Base";
-import { Certifications } from "@/components/p2/Certifications";
-import { ChoixLettre } from "@/components/p2/ChoixLettre";
 import { Equipe } from "@/components/Equipe";
-import { ListeAides } from "@/components/p2/ListeAides";
-import { VousNous } from "@/components/p2/VousNous";
+import { Aides } from "@/components/p2/Aides";
+import { AppelContact, Bouton, Section } from "@/components/p2/Base";
+import { Certifications } from "@/components/p2/Certifications";
+import { Lettres } from "@/components/p2/Lettres";
+import { Parcours } from "@/components/p2/Parcours";
+import { Projet } from "@/components/p2/Projet";
 import { Photo } from "@/components/Photo";
-import { QUESTIONS_ACCUEIL } from "@/lib/textes";
+import { ETAPES_LOGEMENT } from "@/lib/etapes";
 
 export const metadata = { alternates: { canonical: "/" } };
 
 const ENTREES = [
-  { photo: "pavillon", href: "/v2/particuliers", titre: "Je suis propriétaire", texte: "Une maison ou un appartement à rénover, pour l'habiter ou le louer.", place: "lg:col-span-7" },
-  { photo: "tour", href: "/v2/coproprietes", titre: "Je m'occupe d'une copropriété", texte: "Un immeuble à étudier, un projet à chiffrer, une assemblée à convaincre.", place: "lg:col-span-5" },
+  { photo: "porte", href: "/v2/particuliers", titre: "Votre logement", texte: "Une maison ou un appartement, pour l'habiter ou le louer." },
+  { photo: "facade", href: "/v2/coproprietes", titre: "Votre copropriété", texte: "Un projet clair et chiffré, prêt pour l'assemblée générale." },
 ] as const;
 
 export default function Accueil() {
   return (
     <>
-      <div className="relative isolate overflow-hidden bg-encre">
-        <div className="absolute inset-0 -z-10">
-          <Photo nom="toits" sizes="100vw" decor prioritaire className="object-[60%_30%]" />
-          <div className="absolute inset-0 bg-linear-to-t from-encre from-20% via-encre/70 via-60% to-encre/15" />
-          <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-encre/75 to-transparent" />
-        </div>
-        <div className="sombre cadre flex min-h-[calc(100svh-15rem)] flex-col justify-end pt-32 pb-10">
-          <h1 className="titre-1 max-w-[19ch] lg:text-[4.25rem]">Passer de F à C sans se perdre dans les aides</h1>
-          <p className="mt-5 max-w-[54ch] text-lg">
-            On monte votre dossier et on suit vos travaux, de l&apos;audit au versement de l&apos;aide. Pour les propriétaires et les
-            copropriétés d&apos;<span className="whitespace-nowrap">Île-de-France</span>.
+      <section className="bg-grenat lg:grid lg:h-[calc(100svh-6rem)] lg:max-h-[56rem] lg:min-h-[36rem] lg:grid-cols-[max(41.6%,calc((100vw-80rem)/2+36rem))_1fr]">
+        <div className="sombre flex flex-col items-start justify-center px-5 py-12 sm:px-10 lg:py-10 lg:pr-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+          <h1 className="max-w-[15ch] text-[clamp(2.5rem,1.2rem+2.9vw,4.1rem)] leading-[1.06]">Une rénovation pensée par un architecte, aidée par l&apos;État</h1>
+          <p className="mt-6 max-w-[40ch] text-lg">
+            On étudie votre logement, on monte le dossier d&apos;aides et on suit les travaux, partout en{" "}
+            <span className="whitespace-nowrap">Île-de-France</span>.
           </p>
-        </div>
-        <ChoixLettre />
-      </div>
-
-      <section className="bg-voile py-16 lg:py-24">
-        <div className="cadre">
-          <h2 className="titre-2">Vous rénovez quoi ?</h2>
-          <div className="mt-9 grid gap-10 lg:grid-cols-12 lg:gap-8">
-            {ENTREES.map((e) => (
-              <div key={e.href} className={`group relative ${e.place}`}>
-                <div className="relative aspect-3/2 overflow-hidden rounded-xl lg:aspect-auto lg:h-[30rem]">
-                  <Photo nom={e.photo} sizes="(min-width: 60rem) 55vw, 100vw" decor />
-                </div>
-                <h3 className="titre-3 mt-5 text-2xl">
-                  <Link href={e.href} className="text-accent underline decoration-1 underline-offset-4 group-hover:decoration-3 after:absolute after:inset-0">{e.titre}</Link>
-                </h3>
-                <p className="mt-2 max-w-[42ch]">{e.texte}</p>
-              </div>
-            ))}
+          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <Bouton clair href="/v2/contact">Parler de mon projet</Bouton>
+            <Link href="/v2/particuliers#estimer" className="inline-flex min-h-11 items-center font-semibold underline decoration-1 underline-offset-8 hover:decoration-2">Calculer mon aide</Link>
           </div>
         </div>
+        <Projet />
+      </section>
+      <p className="cadre py-5 text-base text-gris">
+        <span aria-hidden className="mr-2.5 inline-block size-3.5 translate-y-0.5 border border-grenat/30 bg-ciel" />
+        En bleu, ce que le projet ajoute : toit et murs isolés, fenêtres neuves, ventilation. Exemple fictif, dessiné sur une photo
+        d&apos;illustration.
+      </p>
+
+      <Section titre="De quelle lettre partez-vous ?">
+        <Lettres />
+      </Section>
+
+      <section aria-label="Votre situation" className="grid sm:grid-cols-2">
+        {ENTREES.map((e) => (
+          <div key={e.href} className="sombre group relative isolate flex h-[26rem] flex-col justify-end overflow-hidden px-5 pb-10 sm:h-[34rem] sm:px-10 lg:h-[42rem] lg:px-14 lg:pb-14">
+            <Photo nom={e.photo} sizes="(min-width: 40rem) 50vw, 100vw" decor className="-z-20" />
+            <div className="absolute inset-0 -z-10 bg-linear-to-t from-grenat from-5% via-grenat/60 via-35% to-transparent to-65%" />
+            <h2 className="text-[clamp(2rem,1.4rem+2.3vw,3.25rem)]">
+              <Link href={e.href} className="underline decoration-1 underline-offset-[0.2em] group-hover:decoration-3 after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:-outline-offset-8 focus-visible:after:outline-white">{e.titre}</Link>
+            </h2>
+            <p className="mt-3 max-w-[36ch] text-lg">{e.texte}</p>
+          </div>
+        ))}
       </section>
 
-      <Section titre="Votre part, et la nôtre" intro="Une rénovation aidée demande beaucoup de démarches. Voici celles qui vous reviennent, et celles que vous nous laissez.">
-        <VousNous />
+      <Section titre="Huit étapes, un seul contact" intro="Pour chacune, vous savez qui s'en occupe.">
+        <Parcours etapes={ETAPES_LOGEMENT} />
       </Section>
 
-      <Section fond titre="Quatre aides de l'État, selon votre situation">
-        <ListeAides />
+      <Section fond id="aides" titre="Ce que l'État peut payer">
+        <Aides />
       </Section>
 
-      <section className="lg:relative">
-        <div className="relative h-72 lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[46%]">
-          <Photo nom="plans" sizes="(min-width: 60rem) 46vw, 100vw" />
-        </div>
-        <div className="cadre py-16 lg:py-24">
-          <div className="lg:ml-[52%]">
-            <h2 className="titre-2 mb-10">Un architecte et des spécialistes de l&apos;énergie</h2>
+      <section id="equipe" className="py-20 lg:py-32">
+        <div className="cadre grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+          <div className="relative h-80 sm:h-[30rem] lg:h-auto lg:min-h-[38rem]">
+            <Photo nom="maquette" sizes="(min-width: 60rem) 45rem, 100vw" />
+          </div>
+          <div className="lg:py-8">
+            <h2 className="mb-12 max-w-[15ch] text-[clamp(2rem,1.4rem+2.3vw,3.25rem)]">Un architecte et des spécialistes de l&apos;énergie</h2>
             <Equipe />
           </div>
         </div>
       </section>
 
-      <Certifications />
-
-      <Section titre="Ce qu'on nous demande en premier">
-        <Questions liste={QUESTIONS_ACCUEIL} />
+      <Section fond titre="Agréments et certifications de l'équipe" intro="Chacun est au nom du professionnel qui fait le travail.">
+        <Certifications />
       </Section>
-      <section className="relative h-72 lg:h-[30rem]">
-        <Photo nom="chantier" sizes="100vw" />
-      </section>
       <AppelContact />
     </>
   );

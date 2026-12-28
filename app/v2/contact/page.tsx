@@ -2,21 +2,23 @@ import { Suspense } from "react";
 import { AConfirmer } from "@/components/Commun";
 import { Formulaire, FormulaireSelonLien } from "@/components/Formulaire";
 import { Ouverture } from "@/components/p2/Base";
-import { SITE } from "@/lib/site";
+import { Photo } from "@/components/Photo";
 import { METAS } from "@/lib/metas";
+import { SITE } from "@/lib/site";
 
 export const metadata = METAS.contact;
 
 export default function Contact() {
   return (
     <>
-      <Ouverture photo="toits" cadrage="object-[60%_30%]" titre="Parlez-nous de votre projet" intro="On regarde si une aide est possible, puis on vous dit comment avancer." />
-      <div className="cadre grid gap-12 py-16 lg:grid-cols-[1.6fr_1fr] lg:gap-20 lg:py-24">
+      <Ouverture titre="Parlez-nous de votre projet" intro="On regarde si une aide est possible, puis on vous dit comment avancer." />
+      <div className="cadre grid gap-14 pb-24 lg:grid-cols-[1.5fr_1fr] lg:gap-20 lg:pb-32">
         <Suspense fallback={<Formulaire initial="particulier" base="/v2" />}>
           <FormulaireSelonLien base="/v2" />
         </Suspense>
-        <div className="lg:order-last">
-          <h2 className="titre-3 text-2xl">À garder sous la main</h2>
+        <div>
+          <div className="relative mb-10 hidden aspect-4/5 lg:block"><Photo nom="piece" sizes="30rem" decor className="object-[30%_50%]" /></div>
+          <h2 className="text-2xl">À garder sous la main</h2>
           <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-accent">
             <li>Votre dernier DPE ou audit</li>
             <li>Les devis reçus, sans les signer</li>

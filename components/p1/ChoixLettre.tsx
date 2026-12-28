@@ -45,7 +45,7 @@ export function ChoixLettre() {
               ))}
             </dl>
             <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-              {c.aidee ? <Bouton href="/v2/particuliers#estimer">Calculer mon aide</Bouton> : <Bouton href="/v2/aides">Voir les autres aides</Bouton>}
+              {c.aidee ? <Bouton href="/particuliers#estimer">Calculer mon aide</Bouton> : <Bouton href="/aides">Voir les autres aides</Bouton>}
               <a className="lien inline-flex min-h-11 items-center" href="https://observatoire-dpe-audit.ademe.fr/">Retrouver ma lettre sur le site de l&apos;Ademe</a>
             </p>
           </div>
