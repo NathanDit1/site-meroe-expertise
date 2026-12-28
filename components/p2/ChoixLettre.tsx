@@ -12,12 +12,12 @@ export function ChoixLettre() {
     <>
       <fieldset className="sombre">
         <legend className="cadre pb-4 text-lg font-semibold">{t("Quelle est la lettre de votre logement ?")}</legend>
-        <div className="grid h-24 grid-cols-7 items-end lg:h-36">
+        <div className="grid h-15 grid-cols-7 items-end lg:h-18">
           {CLASSES.map((x) => (
             <label
               key={x.lettre}
               style={{ backgroundColor: x.couleur }}
-              className={`relative flex h-16 items-center justify-center text-3xl font-bold transition-[height] duration-200 hover:h-20 has-checked:h-24 has-checked:text-5xl has-focus-visible:z-1 has-focus-visible:outline-4 has-focus-visible:-outline-offset-8 has-focus-visible:outline-encre lg:h-24 lg:text-5xl lg:hover:h-28 lg:has-checked:h-36 lg:has-checked:text-7xl ${x.lettre === "G" ? "text-white has-focus-visible:outline-white" : "text-encre"}`}
+              className={`relative flex h-11 items-center justify-center text-xl font-bold transition-[height] duration-200 hover:h-13 has-checked:h-15 has-checked:text-3xl has-focus-visible:z-1 has-focus-visible:outline-4 has-focus-visible:-outline-offset-6 has-focus-visible:outline-encre lg:h-12 lg:text-2xl lg:hover:h-14 lg:has-checked:h-18 lg:has-checked:text-4xl ${x.lettre === "G" ? "text-white has-focus-visible:outline-white" : "text-encre"}`}
             >
               <input type="radio" name="lettre" className="sr-only" checked={x.lettre === lettre} onChange={() => setLettre(x.lettre)} />
               {x.lettre}
