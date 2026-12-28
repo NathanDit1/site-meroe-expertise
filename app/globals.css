@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* PROPOSITION 1, valeurs par défaut. Le code couleur des plans de rénovation :
+   encre = l'existant, jaune = ce qu'on enlève, rouge = ce qu'on ajoute.
+   Le rouge sert aussi aux actions. Le jaune n'est jamais une couleur de texte. */
+@theme {
+  --color-encre: #1b2230;
+  --color-gris: #4c5665;
+  --color-trait: #c3cbd1;
+  --color-voile: #edf1f2;
+  --color-accent: #c3202b;
+  --color-accent-fonce: #9c1620;
+  --color-jaune: #ffd21f;
+  --breakpoint-lg: 60rem;
+}
+
+@theme inline {
+  --font-sans: var(--police-texte), system-ui, sans-serif;
+  --font-titre: var(--police-titre), system-ui, sans-serif;
+}
+
+/* PROPOSITION 2 : les bleus de fin de journée des photos, coins adoucis. */
+[data-proposition="2"] {
+  --color-encre: #1c2a37;
+  --color-gris: #46566a;
+  --color-trait: #c4d0d9;
+  --color-voile: #e8eef2;
+  --color-accent: #1f5f8b;
+  --color-accent-fonce: #174a6d;
+  --radius-sm: 0.6rem;
+  --rayon-cadre: 1rem;
+}
+
+@layer base {
+  [data-proposition] {
+    color: var(--color-encre);
+    font-family: var(--police-texte), system-ui, sans-serif;
+  }
+  html {
+    /* Texte plus grand que la normale : une partie des lecteurs a plus de 70 ans. */
+    font-size: 112.5%;
+    color-scheme: light;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: #fff;
+    color: var(--color-encre);
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--police-titre), system-ui, sans-serif;
+    font-stretch: 112%;
+    font-weight: 650;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  [data-proposition="2"] :is(h1, h2, h3) {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--contour, var(--color-encre));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  button,
+  summary,
+  label:has(input[type="radio"]),
+  label:has(input[type="checkbox"]) {
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@utility cadre {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 60rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility titre-1 {
+  font-size: clamp(2rem, 1.3rem + 2.9vw, 3.5rem);
+}
+@utility titre-2 {
+  font-size: clamp(1.6rem, 1.25rem + 1.5vw, 2.35rem);
+}
+@utility titre-3 {
+  font-size: 1.25rem;
+}
+
+/* Texte clair sur photo ou fond foncé : le contour du clavier devient blanc. */
+@utility sombre {
+  color: #fff;
+  --contour: #fff;
+}
+
+@utility lien {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  &:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+@utility champ {
+  width: 100%;
+  min-height: 3rem;
+  border: 1.5px solid var(--color-gris);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  padding: 0.6rem 0.8rem;
+  &[aria-invalid="true"] {
+    border-color: var(--color-accent);
+    border-width: 2.5px;
+  }
+}
+
+/* Choix exclusif présenté en cases : le bouton radio reste accessible. */
+@utility choix {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  border: 1.5px solid var(--color-gris);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  padding: 0.5rem 0.9rem;
+  &:hover {
+    border-color: var(--color-encre);
+  }
+  &:has(input:checked) {
+    background: var(--color-encre);
+    border-color: var(--color-encre);
+    color: #fff;
+  }
+  &:has(input:focus-visible) {
+    outline: 3px solid var(--color-encre);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
